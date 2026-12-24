@@ -43,6 +43,12 @@ h2{font-size:22px;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 20px}.grid{d
    <div class="notice">Important: this website is the dashboard only. It does not yet connect to your computer, run AI models, mine, or provide cloud computing. A secure machine agent and backend are needed for real work.</div>
   </article>
   <article class="card full">
+   <div class="sectionhead"><h3>Android node connection</h3><span class="tag" id="androidNodeState">Not checked</span></div>
+   <p class="small">Keep Termux running on your phone, then check the local node service here.</p>
+   <div class="actions"><button class="btn primary" id="checkNodeBtn">Check Android node</button></div>
+   <p id="androidNodeInfo" class="small" style="margin-top:12px">The dashboard has not checked your phone yet.</p>
+  </article>
+  <article class="card full">
    <div class="sectionhead"><h3>Recent activity</h3><span class="tag" id="activityTag">0 events</span></div>
    <div id="activity" class="empty">No activity yet. Create a test job to check the dashboard.</div>
   </article>
@@ -56,6 +62,22 @@ let jobs=0,events=[];
 function render(){document.getElementById('jobCount').textContent=jobs;document.getElementById('activityTag').textContent=events.length+' events';if(!events.length){activityEl.className='empty';activityEl.textContent='No activity yet. Create a test job to check the dashboard.';return;}activityEl.className='';activityEl.innerHTML=events.map(e=>'<div class="activity"><span>•</span><div style="flex:1">'+e.label+'</div><time>'+e.time+'</time></div>').join('');}
 document.getElementById('runBtn').addEventListener('click',()=>{jobs++;events.unshift({label:'Demo test job created (not sent to a compute machine).',time:new Date().toLocaleTimeString()});render();});
 document.getElementById('clearBtn').addEventListener('click',()=>{events=[];render();});
+document.getElementById('checkNodeBtn').addEventListener('click',async()=>{
+ const btn=document.getElementById('checkNodeBtn'),state=document.getElementById('androidNodeState'),info=document.getElementById('androidNodeInfo');
+ btn.disabled=true;state.textContent='Checking…';info.textContent='Contacting the local service on this phone…';
+ try{
+  const response=await fetch('http://127.0.0.1:8765/status',{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  state.textContent='Online';document.getElementById('machineCount').textContent='1';
+  info.textContent=data.name+' · '+data.system+' · Python '+data.python+' · '+data.time;
+  events.unshift({label:'Android node status checked successfully.',time:new Date().toLocaleTimeString()});render();
+ }catch(error){
+  state.textContent='Not reachable';document.getElementById('machineCount').textContent='0';
+  info.textContent='Could not reach the local service. Keep Termux running and try again. Browser security settings may also block this connection.';
+ }finally{btn.disabled=false;}
+});
+
 document.getElementById('guideBtn').addEventListener('click',()=>{alert('Connection plan:\n1. Choose the computer you want to use.\n2. Install a small, secure node agent on that computer.\n3. Connect the agent to a private backend using a protected key.\n4. Show live machine status here.\n\nThis starter page does not connect to a machine yet.');});
 </script>
 </body>
