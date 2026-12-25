@@ -1,13 +1,13 @@
 # Colin AI Node
 
-A zero-budget personal project combining a GitHub Pages dashboard, an Android status agent, and an optional private AI gateway.
+A zero-budget personal project combining a GitHub Pages dashboard, an Android status agent, and a private AI gateway.
 
 ## Current build status
 
 - Dashboard source updated with Android node status, AI gateway connection testing, and a chat interface.
 - Android agent reports basic device/runtime status on the phone's loopback address only.
-- Cloudflare Worker source and deployment configuration are included.
-- GitHub Actions deployment workflow is prepared; it requires four repository secrets before it can deploy.
+- Cloudflare Worker source is configured to use Workers AI directly; no separate Gemini API key is required.
+- GitHub Actions deployment workflow is prepared; it requires three repository secrets before it can deploy.
 - No customer compute jobs, public remote execution, payments, or income are enabled.
 
 ## Open the dashboard
@@ -36,12 +36,11 @@ Follow [cloudflare-worker/DEPLOYMENT.md](cloudflare-worker/DEPLOYMENT.md) for th
 
 - `CLOUDFLARE_API_TOKEN`
 - `CLOUDFLARE_ACCOUNT_ID`
-- `GEMINI_API_KEY`
 - `APP_ACCESS_TOKEN`
 
 Never put secrets in HTML, JavaScript source, README files, or public commits. The dashboard accepts the Worker URL and private app token at runtime and does not save them.
 
-The gateway currently targets Google's `gemini-3.8-flash` Developer API model. API availability, free quota, and regional eligibility must be confirmed in the Google account before use. Do not enable billing for this zero-budget project.
+Cloudflare Workers AI includes a limited free daily allowance. If the allowance is exhausted, requests stop until the reset; do not enable billing or upgrade for this zero-budget project.
 
 ## Income and safety
 
