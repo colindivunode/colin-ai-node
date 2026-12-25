@@ -1,64 +1,48 @@
 # Colin AI Node
 
-A personal project for exploring an Android-hosted node and a web dashboard.
+A zero-budget personal project combining a GitHub Pages dashboard, an Android status agent, and an optional private AI gateway.
 
-## Current status
+## Current build status
 
-- The dashboard is published with GitHub Pages.
-- A basic read-only status service has been tested locally on an Android phone using Termux.
-- The Android service reports device architecture, operating system, Python version, and timestamp.
-- The service is a prototype only. It does not run AI models, accept customer jobs, provide cloud computing, or generate income.
+- Dashboard source updated with Android node status, AI gateway connection testing, and a chat interface.
+- Android agent reports basic device/runtime status on the phone's loopback address only.
+- Cloudflare Worker source and deployment configuration are included.
+- GitHub Actions deployment workflow is prepared; it requires four repository secrets before it can deploy.
+- No customer compute jobs, public remote execution, payments, or income are enabled.
 
-## Android node prototype
+## Open the dashboard
 
-The reference implementation is in `android-node/server.py`.
+https://colindivunode.github.io/colin-ai-node/
 
-It listens only on `127.0.0.1:8765` and exposes two read-only endpoints:
+If the page does not show the latest version immediately, refresh after GitHub Pages finishes publishing the latest commit.
 
-- `/health` — basic service health
-- `/status` — basic device and runtime information
+## Android node
 
-It does not accept remote commands. Do not change the bind address to `0.0.0.0` or expose this prototype to the public internet.
+The agent is in `android-node/server.py`. It listens only on `127.0.0.1:8765` and provides read-only `/health` and `/status` endpoints.
 
-### Run in Termux
-
-From the repository folder:
+Run from Termux in the repository folder:
 
 ```sh
 python android-node/server.py
 ```
 
-Leave Termux open while testing. Stop the service with `Ctrl+C`.
+Keep Termux running while checking the phone from the dashboard. This agent does not accept remote commands or run workloads.
 
-In a second Termux session, test it with:
+## AI gateway
 
-```sh
-curl http://127.0.0.1:8765/health
-curl http://127.0.0.1:8765/status
-```
+The Worker source is `cloudflare-worker/src/index.js`; its Wrangler configuration is `cloudflare-worker/wrangler.toml`.
 
-## Planned work
+Follow [cloudflare-worker/DEPLOYMENT.md](cloudflare-worker/DEPLOYMENT.md) for the one-time setup. The deployment workflow is `.github/workflows/deploy-worker.yml` and requires these GitHub Actions repository secrets:
 
-1. Verify and document the Android agent on the phone.
-2. Design a secure backend before adding any remote connectivity.
-3. Integrate an AI provider only after confirming a free/affordable option and safe key storage.
-4. Build useful customer-facing tools and test demand.
-5. Verify a practical payment and withdrawal route for Papua New Guinea before accepting customers.
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+- `GEMINI_API_KEY`
+- `APP_ACCESS_TOKEN`
 
-## Safety and income disclaimer
+Never put secrets in HTML, JavaScript source, README files, or public commits. The dashboard accepts the Worker URL and private app token at runtime and does not save them.
 
-This project is not currently an income source. No rewards, customer payments, or earnings are guaranteed. Do not pay for tokens, subscriptions, or registration to use this prototype.
+The gateway currently targets Google's `gemini-3.8-flash` Developer API model. API availability, free quota, and regional eligibility must be confirmed in the Google account before use. Do not enable billing for this zero-budget project.
 
-## Optional AI gateway prototype (not deployed yet)
+## Income and safety
 
-The source for a small Cloudflare Worker gateway is in `cloudflare-worker/src/index.js`.
-It keeps the Gemini API key on the server and requires two Cloudflare secrets:
-
-- `GEMINI_API_KEY` — a Gemini API key from Google AI Studio.
-- `APP_ACCESS_TOKEN` — a separate private password you create for your own dashboard.
-
-The gateway accepts authenticated text requests at `POST /chat` and exposes a basic `GET /health` check. It allows the published GitHub Pages origin only. The access token must never be committed to GitHub or placed in the dashboard source.
-
-**Important:** This gateway is only source code until it is deployed and configured. Gemini free-tier access is not guaranteed for every Google account or project, and usage limits apply. Do not enable billing or enter payment details for this zero-budget project. If Google AI Studio does not show an available free tier, stop and tell us.
-
-This is a personal testing prototype, not yet safe for public customer use. It has no user accounts, durable per-user quotas, or abuse monitoring. Do not share the Worker URL and access token publicly or accept customer traffic yet.
+This project is not an income source yet. It does not mine cryptocurrency, rent out compute, have customers, or guarantee earnings. Do not pay registration fees or buy tokens to use this prototype. A real earning service would still need a safe workload design, customer demand, usage controls, terms, monitoring, and a verified payment/withdrawal route for Papua New Guinea.
