@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#0b1220">\n<meta name="description" content="Colin AI Node personal dashboard and Android device monitor.">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<link rel="manifest" href="./manifest.json">\n<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>Colin AI Node</title>
 <style>
 :root{color-scheme:dark;--bg:#09111f;--panel:#111d30;--line:#263b58;--text:#eef5ff;--muted:#9aacc4;--blue:#69aaff;--green:#4bd3a0;--amber:#f3c36d;--red:#ff8585}
@@ -12,8 +12,8 @@
 </style>
 </head>
 <body><div class="wrap">
-<header class="top"><div class="brand"><div class="logo">C</div><div><h1>Colin AI Node</h1><p>Personal AI and Android compute dashboard</p></div></div><span class="pill"><span class="dot"></span><span id="overall">Setup in progress</span></span></header>
-<main><h2>Welcome, Colin</h2><p class="sub">Your control panel for your personal node.</p>
+<header class="top"><div class="brand"><div class="logo">C</div><div><h1>Colin AI Node</h1><p>Personal AI and Android compute dashboard</p></div></div><div class="actions"><button class="btn" id="installApp" hidden>Install app</button><span class="pill"><span class="dot"></span><span id="overall">Setup in progress</span></span></div></header>
+<main><h2>Welcome, Colin</h2><p class="sub">Your control panel for your personal node.</p>\n<div class="notice" style="margin:0 0 15px">Installable phone app. This dashboard is a control panel, not an earning service; no paid jobs or payouts are connected yet.</div>
 <section class="grid">
 <article class="card stat"><div class="kicker">Android node</div><div class="big" id="nodeStat">—</div><div class="small" id="nodeSub">Waiting for phone agent</div></article>
 <article class="card stat"><div class="kicker">AI gateway</div><div class="big" id="aiStat">—</div><div class="small" id="aiSub">Not connected yet</div></article>
@@ -39,6 +39,13 @@
 </section></main><div class="footer">Colin AI Node · Personal project · Zero-budget build</div></div>
 <script>
 const $=id=>document.getElementById(id);let gatewayReady=false,requests=0;
+let installPrompt=null;
+const installButton=$('installApp');
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.hidden=false;});
+installButton.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true;});
+window.addEventListener('appinstalled',()=>{installButton.hidden=true;$('overall').textContent='App installed';});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+
 function addBubble(text,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;$('chatLog').appendChild(d);$('chatLog').scrollTop=$('chatLog').scrollHeight;}
 function workerBase(){return $('workerUrl').value.trim().replace(/\/+$/,'');}
 $('checkPhone').addEventListener('click',async()=>{const b=$('checkPhone');b.disabled=true;$('phoneStatus').textContent='Checking…';$('phoneInfo').textContent='Checking local Android node service…';try{const r=await fetch('http://127.0.0.1:8765/status',{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();$('nodeStat').textContent='Online';$('nodeSub').textContent=d.device+' · '+d.system;$('phoneStatus').textContent='Online';$('phoneInfo').textContent=d.name+' · '+d.device+' · Python '+d.python+' · RAM '+(d.memory_available_mb==null?'—':d.memory_available_mb+' MB free')+' · Storage '+d.storage_free_gb+' GB free · Uptime '+Math.floor(d.uptime_seconds/3600)+'h · '+d.time;}catch(e){$('nodeStat').textContent='Offline';$('nodeSub').textContent='Agent not reachable';$('phoneStatus').textContent='Not reachable';$('phoneInfo').textContent='Keep the node server running in Termux. Browser security may block local access.';}finally{b.disabled=false;}});
