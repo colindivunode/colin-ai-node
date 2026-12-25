@@ -1,47 +1,39 @@
 # Colin AI Node
 
-A zero-budget personal project combining a GitHub Pages dashboard, an Android status agent, and a private AI gateway.
+A zero-budget personal project with a GitHub Pages dashboard, a read-only Android device monitor, and an optional private AI gateway.
 
-## Current build status
-
-- Dashboard source updated with Android node status, AI gateway connection testing, and a chat interface.
-- Android agent reports basic device/runtime status on the phone's loopback address only.
-- Cloudflare Worker source is configured to use Workers AI directly; no separate Gemini API key is required.
-- GitHub Actions deployment workflow is prepared; it requires three repository secrets before it can deploy.
-- No customer compute jobs, public remote execution, payments, or income are enabled.
-
-## Open the dashboard
+## Live dashboard
 
 https://colindivunode.github.io/colin-ai-node/
 
-If the page does not show the latest version immediately, refresh after GitHub Pages finishes publishing the latest commit.
+GitHub Pages deployment is enabled. The latest site build completed successfully on 25 December 2026.
 
-## Android node
+## Android device monitor
 
-The agent is in `android-node/server.py`. It listens only on `127.0.0.1:8765` and provides read-only `/health` and `/status` endpoints.
+The Termux agent is `android-node/server.py`. It listens only on `127.0.0.1:8765` and reports device architecture, Python version, available RAM, free storage, and agent uptime through read-only `/health` and `/status` endpoints.
 
-Run from Termux in the repository folder:
+Run it from the repository folder in Termux:
 
 ```sh
 python android-node/server.py
 ```
 
-Keep Termux running while checking the phone from the dashboard. This agent does not accept remote commands or run workloads.
+Keep Termux open while using the dashboard's phone-node check. The agent does not accept remote commands, execute customer jobs, mine cryptocurrency, or expose the phone to the public internet.
 
-## AI gateway
+## Optional private AI gateway
 
-The Worker source is `cloudflare-worker/src/index.js`; its Wrangler configuration is `cloudflare-worker/wrangler.toml`.
+The Worker source is `cloudflare-worker/src/index.js`; configuration is in `cloudflare-worker/wrangler.toml`. It uses Cloudflare Workers AI with the GLM-4.7-Flash model. Official model documentation: https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/
 
-Follow [cloudflare-worker/DEPLOYMENT.md](cloudflare-worker/DEPLOYMENT.md) for the one-time setup. The deployment workflow is `.github/workflows/deploy-worker.yml` and requires these GitHub Actions repository secrets:
+The GitHub Actions workflow is `.github/workflows/deploy-worker.yml`. It cannot deploy until the repository owner adds these three private GitHub Actions secrets:
 
-- `CLOUDFLARE_API_TOKEN`
-- `CLOUDFLARE_ACCOUNT_ID`
-- `APP_ACCESS_TOKEN`
+- `CLOUDFLARE_API_TOKEN` — Cloudflare API token with Workers deployment permission.
+- `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account ID.
+- `APP_ACCESS_TOKEN` — a long, random private password for dashboard-to-Worker authentication.
 
-Never put secrets in HTML, JavaScript source, README files, or public commits. The dashboard accepts the Worker URL and private app token at runtime and does not save them.
+The most recent gateway deployment attempt stopped at the required-secret check because these secrets are not present. This is an external account-authorization step; no credentials are stored in this repository. Never paste secrets into source files, chat, or public commits.
 
-Cloudflare Workers AI includes a limited free daily allowance. If the allowance is exhausted, requests stop until the reset; do not enable billing or upgrade for this zero-budget project.
+## Income status — important
 
-## Income and safety
+**This project is not earning money.** There are currently no customers, paid compute workloads, payout integration, or verified PNG withdrawal route. A phone dashboard and an AI chat gateway do not create income by themselves. Do not pay registration fees, buy tokens, or enable paid cloud billing for this prototype.
 
-This project is not an income source yet. It does not mine cryptocurrency, rent out compute, have customers, or guarantee earnings. Do not pay registration fees or buy tokens to use this prototype. A real earning service would still need a safe workload design, customer demand, usage controls, terms, monitoring, and a verified payment/withdrawal route for Papua New Guinea.
+A genuine earning service still needs a real customer/platform that accepts this type of device, safe workload execution, customer demand, usage controls, and confirmed payment/withdrawal support in Papua New Guinea. This repository intentionally does not fake earnings or run unknown remote code on your phone.
