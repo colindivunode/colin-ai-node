@@ -1,34 +1,32 @@
-# Colin AI Node gateway deployment
+# Colin AI Node — optional AI gateway deployment
 
-The gateway uses Cloudflare Workers AI directly, so no separate Gemini API key is needed.
+The dashboard and Android monitor can be used without the AI gateway. The gateway is optional and does not generate income.
 
-## One-time GitHub setup
+## Why deployment is not automatic
 
-In the GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret** and add these three secrets:
+The gateway is deployed into a Cloudflare account. GitHub cannot create or authorize that account on the owner's behalf. The last deployment attempt reached the secret-validation step and stopped because the required private credentials were not present.
 
-- `CLOUDFLARE_API_TOKEN`: a Cloudflare account API token with **Workers Admin** permission, scoped to the account where the Worker will be created. This is needed for the first deployment. Keep the token private.
-- `CLOUDFLARE_ACCOUNT_ID`: your Cloudflare account ID.
-- `APP_ACCESS_TOKEN`: a long, random private password used by the dashboard to authenticate.
+## Required private GitHub Actions secrets
 
-Never share these secrets or put them in a public file.
+In the GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret** and add:
 
-## Deploy
+- `CLOUDFLARE_API_TOKEN`: Cloudflare API token with Workers deployment permission, scoped to the correct account.
+- `CLOUDFLARE_ACCOUNT_ID`: Cloudflare account ID.
+- `APP_ACCESS_TOKEN`: a long, random private password for dashboard authentication.
 
-After the three repository secrets exist, open **Actions → Deploy Colin AI Gateway → Run workflow**. The workflow deploys the Worker, then stores APP_ACCESS_TOKEN as a Cloudflare Worker secret.
+Never publish or send these values to anyone. Do not put them in HTML, JavaScript, README files, or public commits.
 
-The expected Worker URL is:
+## Deploy after the secrets exist
 
-`https://colin-ai-node-gateway.<your-workers-subdomain>.workers.dev`
+Open **Actions → Deploy Colin AI Gateway → Run workflow**. After a successful deployment, copy the actual `.workers.dev` URL shown by Cloudflare. In the dashboard, enter that URL and the same private app token, then choose **Test AI connection**.
 
-Copy the actual URL shown by Cloudflare after deployment. In the Colin AI Node dashboard, enter that URL and the same APP_ACCESS_TOKEN, then choose **Test AI connection**.
+## Free-plan caution
 
-## Zero-budget limits
+Cloudflare model access and free allowances can change. Do not enable billing or upgrade for this zero-budget project. If the free allowance is unavailable or exhausted, wait for its reset rather than paying.
 
-Cloudflare Workers AI currently includes 10,000 Neurons per day at no charge on the Workers Free plan. When the free allowance is exhausted, free-plan requests stop until the daily reset; do not upgrade or add billing for this project. Model availability and limits can change.
+## Scope and safety
 
-## Important limits
-
-- The Android agent is a read-only local status reporter. It does not execute remote jobs.
-- This is a personal AI prototype, not a public customer service.
-- Do not expose the Android status server to the public internet.
-- No earnings are enabled or guaranteed.
+- The Android agent is read-only and bound to the phone's loopback interface.
+- It does not execute arbitrary remote jobs.
+- This gateway is a private personal AI prototype, not a customer-facing paid service.
+- No income, customer bookings, or withdrawals are enabled or guaranteed.
