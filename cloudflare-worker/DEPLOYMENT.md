@@ -6,15 +6,15 @@ The gateway uses Cloudflare Workers AI directly, so no separate Gemini API key i
 
 In the GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret** and add these three secrets:
 
-- `CLOUDFLARE_API_TOKEN`: a Cloudflare API token with permission to edit Workers and use Workers AI for this account.
+- `CLOUDFLARE_API_TOKEN`: a Cloudflare account API token with **Workers Admin** permission, scoped to the account where the Worker will be created. This is needed for the first deployment. Keep the token private.
 - `CLOUDFLARE_ACCOUNT_ID`: your Cloudflare account ID.
 - `APP_ACCESS_TOKEN`: a long, random private password used by the dashboard to authenticate.
 
-Use a unique random value for APP_ACCESS_TOKEN. Never share it or put it in a public file.
+Never share these secrets or put them in a public file.
 
 ## Deploy
 
-After the three repository secrets exist, open **Actions → Deploy Colin AI Gateway → Run workflow**. The workflow installs Wrangler, stores APP_ACCESS_TOKEN in Cloudflare, and deploys the Worker with its Workers AI binding.
+After the three repository secrets exist, open **Actions → Deploy Colin AI Gateway → Run workflow**. The workflow deploys the Worker, then stores APP_ACCESS_TOKEN as a Cloudflare Worker secret.
 
 The expected Worker URL is:
 
