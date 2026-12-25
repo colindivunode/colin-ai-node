@@ -1,11 +1,10 @@
 /**
- * Colin AI Node - Cloudflare Worker AI gateway.
- * Keeps the Gemini API key server-side. Requires GEMINI_API_KEY and
- * APP_ACCESS_TOKEN secrets. This is a small personal prototype, not
- * a production multi-user service.
+ * Colin AI Node - private Cloudflare Workers AI gateway.
+ * The model runs on Cloudflare's free Workers AI allowance when eligible.
+ * Requires APP_ACCESS_TOKEN as a Worker secret and an AI binding.
  */
 const ALLOWED_ORIGIN = "https://colindivunode.github.io";
-const MODEL = "gemini-3.8-flash";
+const MODEL = "@cf/zai-org/glm-4.7-flash";
 const MAX_MESSAGE_CHARS = 4000;
 
 function json(data, status = 200) {
@@ -30,7 +29,7 @@ export default {
         status: 204,
         headers: {
           "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
-          "Access-Control-Allow-Methods": "POST, OPTIONS",
+          "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
           "Access-Control-Allow-Headers": "Content-Type, Authorization",
           "Access-Control-Max-Age": "86400",
           "Vary": "Origin",
@@ -43,7 +42,8 @@ export default {
       return json({
         ok: true,
         service: "colin-ai-gateway",
-        configured: Boolean(env.GEMINI_API_KEY && env.APP_ACCESS_TOKEN),
+        configured: Boolean(env.APP_ACCESS_TOKEN && env.AI),
+        model: MODEL,
       });
     }
 
@@ -51,7 +51,7 @@ export default {
       return json({ error: "not_found" }, 404);
     }
 
-    if (!env.GEMINI_API_KEY || !env.APP_ACCESS_TOKEN) {
+    if (!env.APP_ACCESS_TOKEN || !env.AI) {
       return json({ error: "gateway_not_configured" }, 503);
     }
 
@@ -76,39 +76,21 @@ export default {
     }
 
     try {
-      const upstream = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": env.GEMINI_API_KEY,
+      const result = await env.AI.run(MODEL, {
+        messages: [
+          {
+            role: "system",
+            content: "You are Colin AI, a helpful personal assistant. Be accurate, practical, and honest. Do not claim to perform actions you cannot perform.",
           },
-          body: JSON.stringify({
-            contents: [{ role: "user", parts: [{ text: message }] }],
-            generationConfig: { maxOutputTokens: 512, temperature: 0.4 },
-          }),
-        }
-      );
-
-      const result = await upstream.json();
-      if (!upstream.ok) {
-        return json({
-          error: "ai_provider_error",
-          provider_status: upstream.status,
-          message: result.error?.message || "The AI provider rejected the request.",
-        }, 502);
-      }
-
-      const answer = result.candidates?.[0]?.content?.parts
-        ?.map(part => part.text || "")
-        .join("")
-        .trim();
-
+          { role: "user", content: message },
+        ],
+        max_tokens: 700,
+      });
+      const answer = typeof result?.response === "string" ? result.response.trim() : "";
       if (!answer) return json({ error: "empty_ai_response" }, 502);
       return json({ answer, model: MODEL });
     } catch {
-      return json({ error: "upstream_unavailable" }, 502);
+      return json({ error: "ai_service_unavailable", message: "Cloudflare Workers AI could not complete this request. The free daily allowance may be used up or the model may be temporarily unavailable." }, 503);
     }
   },
 };
