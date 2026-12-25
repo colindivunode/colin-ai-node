@@ -1,84 +1,48 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1220">
 <title>Colin AI Node</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#16243a;--line:#263750;--text:#edf4ff;--muted:#91a4bd;--blue:#65a9ff;--green:#4bd3a0;--amber:#f4c36a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#172d4b 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:1120px;margin:auto;padding:24px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#438df5,#35d2b0);display:grid;place-items:center;font-weight:900;color:#071321;font-size:20px}.brand h1{font-size:19px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid #245943;color:#8be7bd;background:#102b27;border-radius:99px;padding:6px 11px;font-size:12px;white-space:nowrap}
-h2{font-size:22px;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(160deg,#142238,#101a2b);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}.stat{grid-column:span 3}.wide{grid-column:span 8}.side{grid-column:span 4}.full{grid-column:1/-1}.kicker{font-size:12px;color:var(--muted);margin-bottom:9px}.big{font-size:27px;font-weight:750;letter-spacing:-.7px}.small{font-size:12px;color:var(--muted)}.statline{display:flex;align-items:center;justify-content:space-between;gap:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.sectionhead h3{margin:0;font-size:15px}.tag{font-size:11px;border:1px solid var(--line);border-radius:7px;padding:4px 7px;color:var(--muted)}
-.node{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.node:first-of-type{border-top:0}.node strong{display:block;font-size:14px}.node small{color:var(--muted)}.node-state{font-size:12px;color:var(--amber)}.bar{height:7px;background:#26364d;border-radius:9px;overflow:hidden;margin-top:7px}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#438df5,#42d6b0);border-radius:9px}
-.btn{border:1px solid #3b5d85;background:#1b3554;color:#eaf3ff;padding:9px 12px;border-radius:10px;font:inherit;font-size:13px;cursor:pointer}.btn:hover{background:#25476f}.btn.primary{background:#367fe0;border-color:#367fe0}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap}.notice{background:#2a2418;border:1px solid #59472a;color:#f2d8a5;padding:12px 14px;border-radius:12px;font-size:12px;margin-top:16px}.activity{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.activity:first-of-type{border:0}.activity time{color:var(--muted);font-size:11px;white-space:nowrap}.empty{color:var(--muted);font-size:13px;padding:10px 0}.footer{text-align:center;color:#70839c;font-size:11px;margin-top:22px}
-@media(max-width:760px){.stat{grid-column:span 6}.wide,.side{grid-column:1/-1}.wrap{padding:18px 13px 35px}.top{align-items:flex-start}.pill{font-size:11px}}
-@media(max-width:390px){.stat{grid-column:1/-1}.big{font-size:24px}}
+:root{color-scheme:dark;--bg:#09111f;--panel:#111d30;--line:#263b58;--text:#eef5ff;--muted:#9aacc4;--blue:#69aaff;--green:#4bd3a0;--amber:#f3c36d;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#1b3557 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:22px 16px 45px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#438df5,#35d2b0);display:grid;place-items:center;color:#061321;font-weight:900;font-size:21px}.brand h1{font-size:19px;margin:0}.brand p{font-size:12px;color:var(--muted);margin:2px 0 0}.pill,.tag{border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted);font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:7px}h2{font-size:24px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 19px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(155deg,#15253d,#101a2b);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}.stat{grid-column:span 3}.wide{grid-column:span 7}.side{grid-column:span 5}.full{grid-column:1/-1}.kicker{font-size:12px;color:var(--muted);margin-bottom:7px}.big{font-size:26px;font-weight:750}.small{font-size:12px;color:var(--muted)}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.head h3{font-size:15px;margin:0}.node{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.node:first-of-type{border:0}.node strong{display:block;font-size:14px}.node small{color:var(--muted)}.status{font-size:12px;color:var(--amber);white-space:nowrap}.btn{border:1px solid #3b5d85;background:#1b3554;color:#edf5ff;padding:9px 12px;border-radius:10px;font:inherit;font-size:13px;cursor:pointer}.btn.primary{background:#367fe0;border-color:#367fe0}.btn:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:wrap}.notice{padding:11px 13px;border:1px solid #59472a;background:#2a2418;color:#f2d8a5;border-radius:11px;font-size:12px;margin-top:12px}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input,textarea{width:100%;background:#0a1423;color:var(--text);border:1px solid #314764;border-radius:9px;padding:10px;font:inherit}textarea{min-height:78px;resize:vertical}.chatlog{min-height:100px;max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:11px;padding:11px;background:#0a1423;margin:12px 0}.bubble{padding:9px 11px;border-radius:10px;margin:7px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.you{background:#1b3554;margin-left:12%}.ai{background:#17283d;margin-right:12%}.muted{color:var(--muted)}.footer{text-align:center;color:#7387a1;font-size:11px;margin-top:20px}
+@media(max-width:720px){.stat{grid-column:span 6}.wide,.side{grid-column:1/-1}.wrap{padding:17px 12px 35px}}@media(max-width:390px){.stat{grid-column:1/-1}.top{align-items:flex-start}.pill{font-size:10px}}
 </style>
 </head>
-<body>
-<div class="wrap">
-<header class="top">
- <div class="brand"><div class="logo">C</div><div><h1>Colin AI Node</h1><p>Personal compute dashboard</p></div></div>
- <span class="pill"><span class="dot"></span>Dashboard ready</span>
-</header>
-<main>
- <h2>Welcome back, Colin</h2>
- <p class="sub">A simple control panel for your personal node project.</p>
- <section class="grid" aria-label="Dashboard overview">
-  <article class="card stat"><div class="kicker">Connected machines</div><div class="statline"><div class="big" id="machineCount">0</div><span class="tag">Not connected</span></div><div class="small">Your devices</div></article>
-  <article class="card stat"><div class="kicker">Compute jobs</div><div class="statline"><div class="big" id="jobCount">0</div><span class="tag">Demo</span></div><div class="small">Jobs started here</div></article>
-  <article class="card stat"><div class="kicker">CPU usage</div><div class="big">—</div><div class="small">Waiting for a machine agent</div></article>
-  <article class="card stat"><div class="kicker">Storage</div><div class="big">—</div><div class="small">Waiting for a machine agent</div></article>
-  <article class="card wide">
-   <div class="sectionhead"><h3>Your nodes</h3><span class="tag">Setup required</span></div>
-   <div class="node"><div><strong>My personal computer</strong><small>Connect a computer to report real CPU, memory and status.</small></div><span class="node-state">○ Offline</span></div>
-   <div class="node"><div><strong>Cloud node</strong><small>No cloud provider connected.</small></div><span class="node-state">○ Not configured</span></div>
-   <div class="actions" style="margin-top:12px"><button class="btn" id="guideBtn">View connection steps</button></div>
-  </article>
-  <article class="card side">
-   <div class="sectionhead"><h3>Quick actions</h3><span class="tag">Local demo</span></div>
-   <p class="small">Try the interface. These demo actions do not run computing tasks yet.</p>
-   <div class="actions"><button class="btn primary" id="runBtn">＋ Create test job</button><button class="btn" id="clearBtn">Clear activity</button></div>
-   <div class="notice">Important: this website is the dashboard only. It does not yet connect to your computer, run AI models, mine, or provide cloud computing. A secure machine agent and backend are needed for real work.</div>
-  </article>
-  <article class="card full">
-   <div class="sectionhead"><h3>Android node connection</h3><span class="tag" id="androidNodeState">Not checked</span></div>
-   <p class="small">Keep Termux running on your phone, then check the local node service here.</p>
-   <div class="actions"><button class="btn primary" id="checkNodeBtn">Check Android node</button></div>
-   <p id="androidNodeInfo" class="small" style="margin-top:12px">The dashboard has not checked your phone yet.</p>
-  </article>
-  <article class="card full">
-   <div class="sectionhead"><h3>Recent activity</h3><span class="tag" id="activityTag">0 events</span></div>
-   <div id="activity" class="empty">No activity yet. Create a test job to check the dashboard.</div>
-  </article>
- </section>
-</main>
-<div class="footer">Colin AI Node · Personal project · Version 1.0</div>
-</div>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">C</div><div><h1>Colin AI Node</h1><p>Personal AI and Android compute dashboard</p></div></div><span class="pill"><span class="dot"></span><span id="overall">Setup in progress</span></span></header>
+<main><h2>Welcome, Colin</h2><p class="sub">Your control panel for your personal node.</p>
+<section class="grid">
+<article class="card stat"><div class="kicker">Android node</div><div class="big" id="nodeStat">—</div><div class="small" id="nodeSub">Waiting for phone agent</div></article>
+<article class="card stat"><div class="kicker">AI gateway</div><div class="big" id="aiStat">—</div><div class="small" id="aiSub">Not connected yet</div></article>
+<article class="card stat"><div class="kicker">AI requests</div><div class="big" id="requestCount">0</div><div class="small">This browser session</div></article>
+<article class="card stat"><div class="kicker">Compute jobs</div><div class="big">0</div><div class="small">No customer jobs enabled</div></article>
+<article class="card wide"><div class="head"><h3>Android node</h3><span class="tag">Private local connection</span></div>
+<div class="node"><div><strong>Colin Android Node</strong><small>Phone agent status from Termux</small></div><span class="status" id="phoneStatus">Not checked</span></div>
+<div class="small" id="phoneInfo">The local phone service has not been checked.</div>
+<div class="actions" style="margin-top:12px"><button class="btn primary" id="checkPhone">Check my phone node</button></div></article>
+<article class="card side"><div class="head"><h3>AI connection</h3><span class="tag">One-time setup</span></div>
+<p class="small">Enter your private Cloudflare Worker URL and access token after the gateway is deployed. These values stay in this page only and are not saved.</p>
+<div class="field"><label for="workerUrl">Worker URL</label><input id="workerUrl" type="url" placeholder="https://your-worker.workers.dev"></div>
+<div class="field"><label for="accessToken">Private access token</label><input id="accessToken" type="password" autocomplete="off" placeholder="Paste your private token"></div>
+<div class="actions"><button class="btn primary" id="testGateway">Test AI connection</button></div>
+<div class="small" id="gatewayInfo" style="margin-top:10px">Gateway not configured in this browser.</div>
+</article>
+<article class="card full"><div class="head"><h3>Talk to Colin AI</h3><span class="tag" id="chatState">Not connected</span></div>
+<div class="chatlog" id="chatLog" aria-live="polite"><div class="bubble ai">Hello Colin. Once the private AI gateway is connected, you can chat with your AI assistant here.</div></div>
+<div class="field"><label for="message">Your message</label><textarea id="message" placeholder="Write a message..." disabled></textarea></div>
+<div class="actions"><button class="btn primary" id="sendMessage" disabled>Send message</button></div>
+<div class="notice">Honest status: this project is not earning money and is not accepting customer workloads. The Android agent currently reports device status only. AI chat requires the private gateway and a working AI API key. Never publish your access token or API key.</div>
+</article>
+</section></main><div class="footer">Colin AI Node · Personal project · Zero-budget build</div></div>
 <script>
-const activityEl=document.getElementById('activity');
-let jobs=0,events=[];
-function render(){document.getElementById('jobCount').textContent=jobs;document.getElementById('activityTag').textContent=events.length+' events';if(!events.length){activityEl.className='empty';activityEl.textContent='No activity yet. Create a test job to check the dashboard.';return;}activityEl.className='';activityEl.innerHTML=events.map(e=>'<div class="activity"><span>•</span><div style="flex:1">'+e.label+'</div><time>'+e.time+'</time></div>').join('');}
-document.getElementById('runBtn').addEventListener('click',()=>{jobs++;events.unshift({label:'Demo test job created (not sent to a compute machine).',time:new Date().toLocaleTimeString()});render();});
-document.getElementById('clearBtn').addEventListener('click',()=>{events=[];render();});
-document.getElementById('checkNodeBtn').addEventListener('click',async()=>{
- const btn=document.getElementById('checkNodeBtn'),state=document.getElementById('androidNodeState'),info=document.getElementById('androidNodeInfo');
- btn.disabled=true;state.textContent='Checking…';info.textContent='Contacting the local service on this phone…';
- try{
-  const response=await fetch('http://127.0.0.1:8765/status',{cache:'no-store'});
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const data=await response.json();
-  state.textContent='Online';document.getElementById('machineCount').textContent='1';
-  info.textContent=data.name+' · '+data.system+' · Python '+data.python+' · '+data.time;
-  events.unshift({label:'Android node status checked successfully.',time:new Date().toLocaleTimeString()});render();
- }catch(error){
-  state.textContent='Not reachable';document.getElementById('machineCount').textContent='0';
-  info.textContent='Could not reach the local service. Keep Termux running and try again. Browser security settings may also block this connection.';
- }finally{btn.disabled=false;}
-});
-
-document.getElementById('guideBtn').addEventListener('click',()=>{alert('Connection plan:\n1. Choose the computer you want to use.\n2. Install a small, secure node agent on that computer.\n3. Connect the agent to a private backend using a protected key.\n4. Show live machine status here.\n\nThis starter page does not connect to a machine yet.');});
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);let gatewayReady=false,requests=0;
+function addBubble(text,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;$('chatLog').appendChild(d);$('chatLog').scrollTop=$('chatLog').scrollHeight;}
+function workerBase(){return $('workerUrl').value.trim().replace(/\/+$/,'');}
+$('checkPhone').addEventListener('click',async()=>{const b=$('checkPhone');b.disabled=true;$('phoneStatus').textContent='Checking…';$('phoneInfo').textContent='Checking local Android node service…';try{const r=await fetch('http://127.0.0.1:8765/status',{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();$('nodeStat').textContent='Online';$('nodeSub').textContent=d.device+' · '+d.system;$('phoneStatus').textContent='Online';$('phoneInfo').textContent=d.name+' · '+d.device+' · Python '+d.python+' · '+d.time;}catch(e){$('nodeStat').textContent='Offline';$('nodeSub').textContent='Agent not reachable';$('phoneStatus').textContent='Not reachable';$('phoneInfo').textContent='Keep the node server running in Termux. Browser security may block local access.';}finally{b.disabled=false;}});
+$('testGateway').addEventListener('click',async()=>{const url=workerBase(),token=$('accessToken').value.trim(),b=$('testGateway');if(!url||!token){$('gatewayInfo').textContent='Enter both the Worker URL and private access token.';return;}b.disabled=true;$('gatewayInfo').textContent='Testing secure gateway…';try{const r=await fetch(url+'/health');const d=await r.json();if(!r.ok||!d.ok||!d.configured)throw Error('Gateway is not fully configured.');gatewayReady=true;$('aiStat').textContent='Ready';$('aiSub').textContent='Gateway responding';$('chatState').textContent='Connected';$('overall').textContent='AI gateway connected';$('message').disabled=false;$('sendMessage').disabled=false;$('gatewayInfo').textContent='Gateway is online. Send a test message.';}catch(e){gatewayReady=false;$('aiStat').textContent='Offline';$('aiSub').textContent='Connection needs fixing';$('chatState').textContent='Not connected';$('message').disabled=true;$('sendMessage').disabled=true;$('gatewayInfo').textContent='Could not confirm a configured gateway. Check the Worker URL, deployment and secrets.';}finally{b.disabled=false;}});
+async function send(){const msg=$('message').value.trim();if(!msg||!gatewayReady)return;const url=workerBase(),token=$('accessToken').value.trim();addBubble(msg,'you');$('message').value='';$('sendMessage').disabled=true;try{const r=await fetch(url+'/chat',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({message:msg})});const d=await r.json();if(!r.ok)throw Error(d.message||d.error||'Request failed');addBubble(d.answer||'No answer returned.','ai');requests++;$('requestCount').textContent=requests;}catch(e){addBubble('The AI request failed: '+e.message,'ai');}finally{$('sendMessage').disabled=false;}}
+$('sendMessage').addEventListener('click',send);$('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+</script></body></html>
