@@ -18,7 +18,7 @@
 </style>
 </head>
 <body><div class="wrap">
-<header class="top"><div class="brand"><div class="logo">C</div><div><h1>Colin AI Node</h1><p>Personal AI and Android compute dashboard</p></div></div><div class="actions"><button class="btn" id="installApp" hidden>Install app</button><span class="pill"><span class="dot"></span><span id="overall">Setup in progress</span></span></div></header>
+<header class="top"><div class="brand"><div class="logo">C</div><div><h1>Colin AI Node</h1><p>Personal AI and Android compute dashboard</p></div></div><div class="actions"><button class="btn" id="installApp" hidden>Install app</button><span class="small" id="installHelp">Android: Chrome ⋮ → Install app / Add to Home screen</span><span class="pill"><span class="dot"></span><span id="overall">Setup in progress</span></span></div></header>
 <main><h2>Welcome, Colin</h2><p class="sub">Your control panel for your personal node.</p>
 <div class="notice" style="margin:0 0 15px"><a href="./income.html" style="color:#9cc7ff;font-weight:700">Open PNG income pathways →</a> · Real opportunities and payout cautions</div>
 <div class="notice" style="margin:0 0 15px">Installable phone app. This dashboard is a control panel, not an earning service; no paid jobs or payouts are connected yet.</div>
@@ -49,9 +49,9 @@
 const $=id=>document.getElementById(id);let gatewayReady=false,requests=0;
 let installPrompt=null;
 const installButton=$('installApp');
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.hidden=false;});
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.hidden=false;$('installHelp').hidden=true;});
 installButton.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true;});
-window.addEventListener('appinstalled',()=>{installButton.hidden=true;$('overall').textContent='App installed';});
+window.addEventListener('appinstalled',()=>{installButton.hidden=true;$('installHelp').hidden=true;$('overall').textContent='App installed';});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 
 function addBubble(text,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;$('chatLog').appendChild(d);$('chatLog').scrollTop=$('chatLog').scrollHeight;}
